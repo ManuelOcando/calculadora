@@ -1,0 +1,82 @@
+/* Historial de operaciones */
+.history {
+  background: #fafafa;
+  border: 1px solid #e0e0e0;
+  border-radius: 5px;
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  min-height: 1.5em;
+  color: #888;
+  font-size: 0.95em;
+  word-break: break-all;
+}
+:root {
+  --gap: 10px;
+  --btn-height: 48px;
+  --btn-radius: 6px;
+  --btn-bg: #f0f0f0;
+  --btn-text: #222;
+  --operator-bg: #c42f2f;
+  --operator-hover: #a52a2a;
+  --equals-bg: #2fc45e;
+  --equals-hover: #28a24a;
+  --clear-bg: #e0e0e0;
+}
+
+* { box-sizing: border-box; }
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--gap);
+  margin-top: 20px;
+}
+
+/* Clase base para todos los botones */
+.btn {
+  height: var(--btn-height);
+  padding: 0 12px;
+  font-size: 1rem;
+  border: none;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  cursor: pointer;
+  border-radius: var(--btn-radius);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Modificadores */
+.btn--operator {
+  background: var(--operator-bg);
+  color: white;
+}
+.btn--operator:hover { background: var(--operator-hover); }
+
+.btn--equals {
+  background: var(--equals-bg);
+  color: white;
+}
+.btn--equals:hover { background: var(--equals-hover); }
+
+.btn--clear { background: var(--clear-bg); }
+
+/* Ancho doble en el grid */
+.btn--wide { grid-column: span 2; }
+
+/* Pequeños ajustes de accesibilidad/estado */
+.btn:active { transform: translateY(1px); }
+.btn:focus { outline: 2px solid rgba(0,0,0,0.15); }
+
+/* Botón Nueva operación */
+.btn--newop {
+  background: #e3e3ff;
+  color: #333;
+  font-weight: bold;
+  margin-bottom: 10px;
+  border: 1px solid #bdbdfc;
+}
+.btn--newop:hover {
+  background: #bdbdfc;
+}
